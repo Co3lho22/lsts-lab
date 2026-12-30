@@ -1,0 +1,19 @@
+proxmox_endpoint      = "https://10.0.0.100:8006"
+proxmox_api_token     = "root@pam!terraform=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+proxmox_node          = "pve"
+proxmox_tailscale_ip  = "100.x.x.x"
+
+ssh_public_key = "ssh-ed25519 AAAA... user@laptop"
+
+storage_pool = "local-lvm"
+vm_user      = "lab"
+vm_password  = "changeme"
+
+shore_vcpus   = 4
+shore_memory  = 4096
+shore_disk_gb = 40
+
+vehicle_count   = 1
+vehicle_vcpus   = 4
+vehicle_memory  = 4096
+vehicle_disk_gb = 40
