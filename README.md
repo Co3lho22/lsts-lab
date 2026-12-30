@@ -2,10 +2,10 @@
 
 Simulation-only lab for [LSTS](https://github.com/LSTS) software
 (DUNE + Neptus) on a Proxmox hypervisor. One command deploys
-everything — VMs, networking, DUNE, Neptus, Wireshark, link
+everything: VMs, networking, DUNE, Neptus, Wireshark, link
 simulation. Tear it down and redeploy in minutes.
 
-Built for security research on UxV systems — a replicable baseline
+Built for security research on UxV systems. A replicable baseline
 to test, break, and study the software in a controlled environment.
 Also useful for development, integration testing, or anyone who
 wants to run DUNE/Neptus without real vehicles.
@@ -20,15 +20,15 @@ wants to run DUNE/Neptus without real vehicles.
 | **vehicle-N** | DUNE (additional vehicles, configurable) | 10.10.10.1N |
 
 All VMs run Debian 12. IMC traffic flows over an isolated bridge
-(`vmbr1`, 10.10.10.0/24) — same multicast topology as a real
+(`vmbr1`, 10.10.10.0/24), same multicast topology as a real
 vehicle network.
 
-Extras:
-- **IMC Wireshark dissector** — Lua dissector generated from
-  official IMC.xml, decodes all 356 message types
-- **Link simulation** — tc/netem profiles for ethernet, wifi,
+Also includes:
+- **IMC Wireshark dissector** that decodes all 356 message types,
+  generated from the official IMC.xml
+- **Link simulation** with tc/netem profiles for ethernet, wifi,
   acoustic (3s delay, 30% loss), and satellite channels
-- **Traffic capture** — tap the host bridge to see all inter-VM
+- **Traffic capture** on the host bridge to see all inter-VM
   IMC traffic
 
 
