@@ -26,7 +26,7 @@ def read_pcap(filepath, mgid_filter=None, update_timestamps=False, update_src=No
         else:
             sys.exit(f"Unknown pcap magic: 0x{magic:08X}")
 
-        _, _, _, _, _, link_type = struct.unpack(endian + "IHHiII", ghdr)
+        _, _, _, _, _, link_type = struct.unpack(endian + "IHHiII", ghdr[4:])
         if link_type != LINKTYPE_ETHERNET:
             sys.exit(f"Unsupported link type: {link_type}")
 
@@ -58,7 +58,7 @@ def read_pcap(filepath, mgid_filter=None, update_timestamps=False, update_src=No
             if len(udp_payload) < 22:
                 continue
 
-            sync = struct.unpack("<H", udp_payload[:2])[0]
+            sync = struct.unpack(">H", udp_payload[:2])[0]
             if sync != 0x54FE:
                 continue
 

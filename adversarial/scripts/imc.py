@@ -56,8 +56,10 @@ def header(mgid, payload_size, src, dst=0xFFFF, src_ent=0xFF, dst_ent=0xFF, time
     if timestamp is None:
         timestamp = time.time()
     return struct.pack(
-        "<HHHdHBHB",
-        SYNC, mgid, payload_size,
+        ">H", SYNC,
+    ) + struct.pack(
+        "<HHdHBHB",
+        mgid, payload_size,
         timestamp,
         src, src_ent,
         dst, dst_ent,
@@ -74,7 +76,8 @@ def packet(mgid, payload, src, dst=0xFFFF, src_ent=0xFF, dst_ent=0xFF, timestamp
 def parse_header(data):
     if len(data) < HEADER_SIZE:
         return None
-    sync, mgid, size, ts, src, se, dst, de = struct.unpack("<HHHdHBHB", data[:HEADER_SIZE])
+    sync = struct.unpack(">H", data[:2])[0]
+    mgid, size, ts, src, se, dst, de = struct.unpack("<HHdHBHB", data[2:HEADER_SIZE])
     return {
         "sync": sync, "mgid": mgid, "size": size,
         "timestamp": ts, "src": src, "src_ent": se,
