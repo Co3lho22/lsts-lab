@@ -1,0 +1,35 @@
+#cloud-config
+hostname: ${hostname}
+manage_etc_hosts: true
+
+users:
+  - name: ${vm_user}
+    groups: sudo
+    shell: /bin/bash
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    lock_passwd: ${vm_password == "" ? "true" : "false"}
+    plain_text_passwd: ${vm_password}
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+
+package_update: true
+package_upgrade: true
+
+packages:
+  - qemu-guest-agent
+  - curl
+  - wget
+  - git
+  - htop
+  - net-tools
+  - tcpdump
+  - socat
+  - python3
+  - build-essential
+  - cmake
+  - linux-headers-amd64
+  - strace
+  - ltrace
+
+runcmd:
+  - systemctl enable --now qemu-guest-agent
