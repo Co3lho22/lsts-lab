@@ -5,12 +5,21 @@ running `./scripts/deploy.sh`. Assumes Proxmox VE is installed and
 reachable via Tailscale SSH.
 
 
-## Laptop (Arch Linux)
+## Laptop
 
 ### Required packages
 
+Install `terraform`, `ansible`, and `jq` with your package manager.
+
+Arch Linux:
 ```bash
 sudo pacman -S terraform ansible jq
+```
+
+Ubuntu/Debian:
+```bash
+sudo apt install ansible jq
+# Terraform: follow https://developer.hashicorp.com/terraform/install
 ```
 
 - **terraform** — provisions the VMs on Proxmox
@@ -266,24 +275,29 @@ Run through this before `./scripts/deploy.sh`:
 
 ## SSH config (optional but recommended)
 
-Add entries for the lab VMs so you can `ssh shore-vm` or
+Add entries to `~/.ssh/config` so you can `ssh shore-vm` or
 `ssh vehicle-1` without remembering the jump host and IPs:
 
 ```
+Host proxmox
+    HostName <proxmox-tailscale-ip>
+    User root
+    IdentityFile ~/.ssh/<your-proxmox-key>
+
 Host shore-vm
     HostName 10.10.10.10
     User lab
-    ProxyJump home-pve
+    ProxyJump proxmox
     IdentityFile ~/.ssh/<your-proxmox-key>
 
 Host vehicle-1
     HostName 10.10.10.11
     User lab
-    ProxyJump home-pve
+    ProxyJump proxmox
     IdentityFile ~/.ssh/<your-proxmox-key>
 ```
 
-Replace `home-pve` with whatever SSH config alias you use for the
+Replace `proxmox` with whatever SSH config alias you use for the
 Proxmox host, or use `root@<proxmox-tailscale-ip>` directly. Add
 more `vehicle-N` entries if you increase `vehicle_count`.
 

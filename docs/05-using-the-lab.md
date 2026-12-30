@@ -9,9 +9,9 @@ capturing traffic, and common tasks.
 
 ```bash
 # shore
-ssh -J home-pve lab@10.10.10.10
+ssh -J proxmox lab@10.10.10.10
 # vehicle-1
-ssh -J home-pve lab@10.10.10.11
+ssh -J proxmox lab@10.10.10.11
 ```
 
 Or if you added SSH config entries (see `00-prerequisites.md`):
@@ -64,7 +64,7 @@ Forward the Neptus window to your laptop's display. Standard `-X`
 forwarding doesn't work through a jump host, so use `ProxyCommand`:
 
 ```bash
-ssh -Y -o "ProxyCommand ssh -Y -W %h:%p home-pve" lab@10.10.10.10
+ssh -Y -o "ProxyCommand ssh -Y -W %h:%p proxmox" lab@10.10.10.10
 cd ~/lsts/neptus
 ./gradlew run
 ```
@@ -99,14 +99,14 @@ cd ~/lsts/neptus
 Capture on the Proxmox host bridge, sync to laptop, open locally:
 
 ```bash
-ssh home-pve 'tcpdump -i vmbr1 -w /srv/lab-data/captures/session.pcap \
+ssh proxmox 'tcpdump -i vmbr1 -w /srv/lab-data/captures/session.pcap \
   udp port 6002 or udp portrange 30100-30104' &
 
 # ... run your experiment ...
 
 # stop capture and sync
-ssh home-pve 'pkill -f "tcpdump -i vmbr1"'
-rsync -av home-pve:/srv/lab-data/captures/ ~/lab-data/captures/
+ssh proxmox 'pkill -f "tcpdump -i vmbr1"'
+rsync -av proxmox:/srv/lab-data/captures/ ~/lab-data/captures/
 wireshark ~/lab-data/captures/session.pcap
 ```
 
@@ -148,7 +148,7 @@ Take a VM snapshot before experiments so you can revert to a clean
 state. Via the Proxmox host:
 
 ```bash
-ssh home-pve
+ssh proxmox
 
 qm snapshot 100 clean --description "Shore: post-deploy baseline"
 qm snapshot 101 clean --description "Vehicle-1: post-deploy baseline"
@@ -171,12 +171,12 @@ Or use the Proxmox web UI: VM → Snapshots → Take Snapshot / Rollback.
 2. ssh vehicle-1 → start or restart DUNE
 3. ssh shore-vm  → start Neptus, connect to vehicle
 4. Start a capture:
-     ssh home-pve 'tcpdump -i vmbr1 -w /srv/lab-data/captures/exp-name.pcap'
+     ssh proxmox 'tcpdump -i vmbr1 -w /srv/lab-data/captures/exp-name.pcap'
 5. Run the experiment
 6. Observe Neptus behavior
 7. Stop capture (Ctrl+C or pkill)
 8. Sync captures to laptop:
-     rsync -av home-pve:/srv/lab-data/captures/ ~/lab-data/captures/
+     rsync -av proxmox:/srv/lab-data/captures/ ~/lab-data/captures/
 9. Analyze in Wireshark with the IMC dissector
 10. Revert VM snapshots to clean state
 ```

@@ -1,7 +1,7 @@
 # Step 1 — Proxmox host setup
 
-One-time installation of Proxmox VE and Tailscale on the FEUP
-desktop. After this, follow [00-prerequisites.md](00-prerequisites.md)
+One-time installation of Proxmox VE and Tailscale on the host
+machine. After this, follow [00-prerequisites.md](00-prerequisites.md)
 for everything else before deploying.
 
 
@@ -14,9 +14,9 @@ and write it to a USB stick:
 dd if=proxmox-ve_*.iso of=/dev/sdX bs=1M status=progress
 ```
 
-Boot the FEUP desktop from the USB stick and follow the installer:
+Boot from the USB stick and follow the installer:
 - Target disk: select the main SSD
-- Country/timezone: Portugal
+- Country/timezone: your location
 - Password: set a strong root password
 - Network: configure the management interface (office network, DHCP or static)
 - Hostname: `pve.local` (or similar)
