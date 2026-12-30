@@ -78,10 +78,11 @@ with correct headers and CRC-16. Importable as a library.
 **`scripts/inject.py`** — CLI to inject crafted IMC messages:
 
 ```bash
-python3 inject.py --target HOST:PORT --src 0xADDR [--rate HZ] [--count N] COMMAND [OPTIONS]
+python3 inject.py --target HOST:PORT --src 0xADDR [--src-ent ID] [--rate HZ] [--count N] COMMAND [OPTIONS]
 ```
 
 Commands: `heartbeat`, `gpsfix`, `estate`, `plancontrol`, `goto`, `announce`.
+Use `--src-ent` to match a specific DUNE entity (e.g., 52 for Navigation, 63 for GPS).
 
 **`scripts/replay.py`** — Read a pcap and replay IMC packets:
 
@@ -97,7 +98,7 @@ python3 replay.py CAPTURE.pcap --target HOST:PORT [--mgid ID] [--speed 2.0] [--u
 | [01](01-jamming.md) | Jamming / link denial | Simple | tc/netem, iptables |
 | [02](02-gps-spoofing.md) | GPS spoofing | Moderate | Fake GpsFix injection |
 | [03](03-nav-spoofing.md) | Navigation deception | Moderate | Fake EstimatedState to shore |
-| [04](04-command-injection.md) | Command injection | Moderate | PlanControl / Goto from attacker |
+| [04](04-command-injection.md) | Command injection | Moderate | PlanControl from attacker |
 | [05](05-selective-denial.md) | Selective message denial | Moderate | iptables protocol-aware filtering |
 | [06](06-replay.md) | Replay attack | Simple | Captured packet retransmission |
 | [07](07-sensor-manipulation.md) | Sensor data manipulation | Advanced | Network injection + on-vehicle |
