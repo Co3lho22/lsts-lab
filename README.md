@@ -5,9 +5,10 @@ Simulation-only lab for [LSTS](https://github.com/LSTS) software
 everything — VMs, networking, DUNE, Neptus, Wireshark, link
 simulation. Tear it down and redeploy in minutes.
 
-Built for the LSTS development team and anyone who wants to run
-DUNE/Neptus in a reproducible, isolated environment without real
-vehicles.
+Built for security research on UxV systems — a replicable baseline
+to test, break, and study the software in a controlled environment.
+Also useful for development, integration testing, or anyone who
+wants to run DUNE/Neptus without real vehicles.
 
 
 ## What you get
