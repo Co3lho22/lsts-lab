@@ -1,0 +1,12 @@
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+terraform/terraform.tfvars
+terraform/*.auto.tfvars
+
+ansible/inventory.yml
+ansible/*.retry
+
+wireshark/IMC.xml
+wireshark/IMC_Addresses.xml
