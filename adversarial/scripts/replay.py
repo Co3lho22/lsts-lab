@@ -58,8 +58,8 @@ def read_pcap(filepath, mgid_filter=None, update_timestamps=False, update_src=No
             if len(udp_payload) < 22:
                 continue
 
-            sync = struct.unpack(">H", udp_payload[:2])[0]
-            if sync != 0x54FE:
+            sync = struct.unpack("<H", udp_payload[:2])[0]
+            if sync != 0xFE54:
                 continue
 
             mgid = struct.unpack("<H", udp_payload[2:4])[0]

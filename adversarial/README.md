@@ -12,6 +12,45 @@ tamper resistance). Source addresses are 16-bit integers that any
 network participant can claim.
 
 
+## IMC protocol reference
+
+Official specification: https://www.lsts.pt/docs/imc/master/
+
+Wire format details: https://www.lsts.pt/docs/imc/master/Message%20Format.html
+
+Message definitions (XML): https://github.com/LSTS/imc (`IMC.xml`)
+
+### Packet structure
+
+```
+[ Header (20 bytes) ][ Payload (variable) ][ CRC-16 (2 bytes) ]
+```
+
+### Header layout
+
+| Offset | Field | Type | Size | Notes |
+|--------|-------|------|------|-------|
+| 0 | Sync | uint16 | 2 | `0xFE54` in sender byte order. LE on wire: `54 FE` |
+| 2 | Message ID | uint16 | 2 | Little-endian |
+| 4 | Payload size | uint16 | 2 | Excludes header and CRC |
+| 6 | Timestamp | fp64 | 8 | Seconds since epoch (IEEE 754) |
+| 14 | Source address | uint16 | 2 | IMC system ID |
+| 16 | Source entity | uint8 | 1 | Task/module within the source |
+| 17 | Dest address | uint16 | 2 | IMC system ID |
+| 19 | Dest entity | uint8 | 1 | Task/module at destination |
+
+CRC-16-IBM (polynomial `0x8005`) covers header + payload.
+
+### Variable-length field serialization
+
+| Type | Encoding |
+|------|----------|
+| plaintext | uint16 length + UTF-8 bytes |
+| rawdata | uint16 length + raw bytes |
+| message | uint16 message ID + serialized payload (ID `0xFFFF` = null) |
+| message-list | uint16 count + serialized messages |
+
+
 ## Attack surface summary
 
 | Property | IMC behavior | Consequence |

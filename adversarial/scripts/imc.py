@@ -5,7 +5,10 @@ import socket
 import struct
 import time
 
-SYNC = 0x54FE
+IMC_SPEC = "https://www.lsts.pt/docs/imc/master/Message%20Format.html"
+IMC_XML = "https://github.com/LSTS/imc"
+
+SYNC = 0xFE54
 HEADER_SIZE = 20
 
 MGID = {
@@ -56,10 +59,8 @@ def header(mgid, payload_size, src, dst=0xFFFF, src_ent=0xFF, dst_ent=0xFF, time
     if timestamp is None:
         timestamp = time.time()
     return struct.pack(
-        ">H", SYNC,
-    ) + struct.pack(
-        "<HHdHBHB",
-        mgid, payload_size,
+        "<HHHdHBHB",
+        SYNC, mgid, payload_size,
         timestamp,
         src, src_ent,
         dst, dst_ent,
@@ -76,8 +77,7 @@ def packet(mgid, payload, src, dst=0xFFFF, src_ent=0xFF, dst_ent=0xFF, timestamp
 def parse_header(data):
     if len(data) < HEADER_SIZE:
         return None
-    sync = struct.unpack(">H", data[:2])[0]
-    mgid, size, ts, src, se, dst, de = struct.unpack("<HHdHBHB", data[2:HEADER_SIZE])
+    sync, mgid, size, ts, src, se, dst, de = struct.unpack("<HHHdHBHB", data[:HEADER_SIZE])
     return {
         "sync": sync, "mgid": mgid, "size": size,
         "timestamp": ts, "src": src, "src_ent": se,

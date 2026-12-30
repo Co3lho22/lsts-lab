@@ -25,13 +25,15 @@ vehicle network.
 
 Also includes:
 - **IMC Wireshark dissector** that decodes all 356 message types,
-  generated from the official IMC.xml
+  generated from the official [IMC.xml](https://github.com/LSTS/imc)
 - **Link simulation** with tc/netem profiles for ethernet, wifi,
   acoustic (3s delay, 30% loss), and satellite channels
 - **Traffic capture** on the host bridge to see all inter-VM
   IMC traffic
 - **Adversarial scenarios** with attack scripts for spoofing,
-  command injection, replay, and more
+  command injection, replay, and more (see the
+  [IMC protocol spec](https://www.lsts.pt/docs/imc/master/)
+  for the wire format these scripts target)
 
 
 ## Architecture
