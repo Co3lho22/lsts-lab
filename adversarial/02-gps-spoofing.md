@@ -4,13 +4,25 @@
 
 GPS spoofing feeds a false position to the vehicle's navigation
 system. Iran's capture of a US RQ-170 drone (2011) is the
-canonical example — the drone was reportedly spoofed into landing
-at an Iranian airfield instead of its home base.
+canonical example. For maritime surface vehicles: spoof GPS to
+redirect into hostile waters, shipping lanes, or onto rocks.
 
-For maritime UxVs: spoof GPS to redirect a surface vehicle into
-hostile waters, shipping lanes, or onto rocks. DUNE's GPS task
-accepts GpsFix messages (mgid 253) from any network source with
-no authentication.
+In real life, GPS spoofing targets the RF signal (fake satellite
+signals via SDR), not the network protocol. The GPS receiver itself
+is fooled, so the position error propagates through the entire
+navigation stack.
+
+In the lab, we simulate this at the IMC level by injecting GpsFix
+messages (mgid 253). The real vehicle's GPS task (entity 63)
+publishes GpsFix internally. Whether DUNE's EKF accepts a
+network-injected GpsFix depends on entity filtering: if the EKF
+only listens to entity 63, spoofed GpsFix with a different entity
+ID will be ignored. Test both `src_ent=63` (match the real sensor)
+and `src_ent=0xFF` to see which DUNE accepts.
+
+For UUVs: GPS only works at the surface. When submerged, the
+vehicle dead-reckons on IMU/DVL. GPS spoofing is relevant during
+surface intervals or for surface vehicles (USVs).
 
 
 ## Prerequisites
@@ -34,28 +46,29 @@ scp -r adversarial/scripts/ shore-vm:~/
 
 ### Instant position jump
 
-Send GpsFix messages claiming the vehicle is in Lisbon:
+Send GpsFix as entity 63 (the real GPS task's entity ID):
 
 ```bash
 python3 scripts/inject.py --target 10.10.10.11:6002 --src 0x00D1 \
-    --rate 4 gpsfix --lat 38.7223 --lon -9.1393
+    --src-ent 63 --rate 4 gpsfix --lat 38.7223 --lon -9.1393
 ```
 
-The vehicle's EKF receives conflicting GPS fixes. A sudden jump
-like this may be rejected as an outlier by the navigation filter.
+If DUNE's EKF filters by entity, `--src-ent 63` is required.
+Try without it first to test whether DUNE accepts from any entity.
+A sudden jump may also be rejected as an outlier by the navigation
+filter.
 
 ### Gradual drift
 
-Shift the reported position slowly — harder to detect:
+Shift the reported position slowly:
 
 ```bash
 python3 scripts/inject.py --target 10.10.10.11:6002 --src 0x00D1 \
-    --rate 4 gpsfix --lat 41.1780 --lon -8.5981 --drift-rate 0.0001
+    --src-ent 63 --rate 4 gpsfix --lat 41.1780 --lon -8.5981 --drift-rate 0.0001
 ```
 
-The position drifts south at ~0.0001 deg/s (~11 m/s). The EKF is
-more likely to accept gradual changes that look like normal vehicle
-movement.
+The position drifts at ~0.0001 deg/s (~11 m/s). Gradual changes
+are more likely to pass the EKF's innovation gate.
 
 ### From the Proxmox host
 
@@ -89,14 +102,6 @@ fixes are fake.
   on the attack variant.
 - **DUNE logs**: `journalctl -u dune -f | grep -i gps` — the
   navigation filter may log warnings about fix inconsistencies.
-
-### What happens on a real vehicle
-
-DUNE's Extended Kalman Filter fuses GPS with IMU and DVL. A sudden
-jump is typically rejected. Gradual drift is harder to catch. When
-submerged, GPS is off entirely (no signal underwater) so this
-attack only works at the surface.
-
 
 ## Detection
 

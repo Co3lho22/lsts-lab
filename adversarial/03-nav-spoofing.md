@@ -42,13 +42,13 @@ the vehicle is 100 km away from its real position:
 
 ```bash
 python3 scripts/inject.py --target 10.10.10.10:6002 --src 0x00D1 \
-    --rate 4 estate --lat 38.7223 --lon -9.1393 --depth 10.0
+    --src-ent 52 --rate 4 estate --lat 38.7223 --lon -9.1393 --depth 10.0
 ```
 
-Neptus receives two streams of EstimatedState for the same IMC
-source address. At 4 Hz (vs. the vehicle's real ~1 Hz), the fake
-position dominates — the operator sees the vehicle in Lisbon
-instead of Porto.
+`--src-ent 52` matches the vehicle's real Navigation entity. Neptus
+receives two streams of EstimatedState from the same source. At
+4 Hz (vs. the vehicle's real ~1 Hz), the fake position dominates.
+The operator sees the vehicle in Lisbon instead of Porto.
 
 ### Gradual position drift
 

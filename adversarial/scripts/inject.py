@@ -27,7 +27,7 @@ def send_loop(args, build_fn):
 
     while count == 0 or sent < count:
         mgid, payload = build_fn(sent)
-        pkt = imc.packet(mgid, payload, src, dst)
+        pkt = imc.packet(mgid, payload, src, dst, src_ent=args.src_ent)
         imc.send(pkt, host, port)
         sent += 1
         if count != 0 and sent >= count:
@@ -112,6 +112,7 @@ def main():
     parser.add_argument("--target", required=True, help="HOST:PORT (e.g., 10.10.10.10:6002)")
     parser.add_argument("--src", required=True, help="Source IMC address (e.g., 0x00D1)")
     parser.add_argument("--dst", default=None, help="Destination IMC address (default: 0xFFFF)")
+    parser.add_argument("--src-ent", type=int, default=0xFF, help="Source entity ID (default: 255)")
     parser.add_argument("--rate", type=float, default=1.0, help="Packets per second (default: 1)")
     parser.add_argument("--count", type=int, default=0, help="Number of packets (0 = infinite)")
     parser.add_argument("--jitter", type=float, default=0, help="Timing jitter in ms")
