@@ -1,0 +1,23 @@
+- name: Install JDK for Neptus
+  apt:
+    name: "{{ jdk_package }}"
+    state: present
+
+- name: Clone Neptus repository
+  git:
+    repo: "{{ neptus_repo }}"
+    dest: "{{ neptus_install_dir }}/neptus"
+    version: "{{ neptus_branch }}"
+  become: false
+
+- name: Build Neptus
+  shell: |
+    cd {{ neptus_install_dir }}/neptus
+    ./gradlew clean
+    ./gradlew
+  args:
+    creates: "{{ neptus_install_dir }}/neptus/build/libs"
+  become: false
+  environment:
+    JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
+  timeout: 1800

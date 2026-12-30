@@ -1,0 +1,16 @@
+- name: Configure all lab VMs
+  hosts: all
+  roles:
+    - common
+
+- name: Configure shore station
+  hosts: shore
+  roles:
+    - neptus
+    - wireshark
+
+- name: Configure vehicle companion computers
+  hosts: vehicles
+  roles:
+    - dune
+    - link-profiles

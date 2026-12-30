@@ -1,0 +1,15 @@
+[Unit]
+Description=DUNE Unified Navigation Environment
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User={{ ansible_user }}
+WorkingDirectory={{ dune_install_dir }}/build
+ExecStart={{ dune_install_dir }}/build/dune -c {{ dune_vehicle_name | default('lauv-simulator-1') }} -p Simulation
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

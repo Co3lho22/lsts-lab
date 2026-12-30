@@ -1,0 +1,22 @@
+all:
+  vars:
+    ansible_user: ${vm_user}
+    ansible_python_interpreter: /usr/bin/python3
+    ansible_ssh_common_args: "-o StrictHostKeyChecking=no -o ProxyJump=root@${proxmox_tailscale_ip}"
+    lab_data_dir: /srv/lab-data
+
+  children:
+    shore:
+      hosts:
+        shore-vm:
+          ansible_host: ${shore_ip}
+
+    vehicles:
+      hosts:
+%{ for i, ip in vehicle_ips ~}
+        vehicle-${i + 1}:
+          ansible_host: ${ip}
+          vehicle_index: ${i + 1}
+          dune_vehicle_name: "lauv-simulator-${i + 1}"
+          # link_profile: acoustic
+%{ endfor ~}

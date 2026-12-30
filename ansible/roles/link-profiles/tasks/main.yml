@@ -1,0 +1,15 @@
+- name: Install iproute2 for traffic control
+  apt:
+    name: iproute2
+    state: present
+
+- name: Deploy link profile script
+  copy:
+    src: link-profile.sh
+    dest: /usr/local/bin/link-profile
+    mode: "0755"
+
+- name: Apply default link profile
+  command: link-profile {{ lab_interface }} {{ link_profile }}
+  when: link_profile != "clear"
+  changed_when: true

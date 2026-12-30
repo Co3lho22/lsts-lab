@@ -1,0 +1,14 @@
+dune_repo: "https://github.com/LSTS/dune.git"
+dune_branch: "master"
+dune_install_dir: "/home/{{ ansible_user }}/lsts"
+
+neptus_repo: "https://github.com/LSTS/neptus.git"
+neptus_branch: "develop"
+neptus_install_dir: "/home/{{ ansible_user }}/lsts"
+
+jdk_package: "openjdk-17-jdk"
+
+dune_vehicle_name: "lauv-simulator-1"
+
+lab_interface: "eth1"
+link_profile: "clear"

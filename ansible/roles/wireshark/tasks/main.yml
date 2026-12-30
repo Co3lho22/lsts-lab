@@ -1,0 +1,35 @@
+- name: Preseed Wireshark to allow non-root capture
+  debconf:
+    name: wireshark-common
+    question: wireshark-common/install-setuid
+    value: "true"
+    vtype: boolean
+
+- name: Install Wireshark and traffic analysis tools
+  apt:
+    name:
+      - wireshark
+      - tshark
+      - tcpdump
+      - socat
+      - netcat-openbsd
+    state: present
+  environment:
+    DEBIAN_FRONTEND: noninteractive
+
+- name: Reconfigure wireshark-common to create group
+  command: dpkg-reconfigure -f noninteractive wireshark-common
+  changed_when: true
+
+- name: Add lab user to wireshark group
+  user:
+    name: "{{ ansible_user }}"
+    groups: wireshark
+    append: true
+
+- name: Install imcpy for IMC traffic analysis
+  pip:
+    name: imcpy
+    virtualenv: "/home/{{ ansible_user }}/imc-env"
+    virtualenv_command: python3 -m venv
+  become: false
