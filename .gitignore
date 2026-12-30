@@ -10,3 +10,6 @@ ansible/*.retry
 
 wireshark/IMC.xml
 wireshark/IMC_Addresses.xml
+
+__pycache__/
+*.pyc
