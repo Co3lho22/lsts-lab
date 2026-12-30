@@ -123,11 +123,33 @@ python3 inject.py --target HOST:PORT --src 0xADDR [--src-ent ID] [--rate HZ] [--
 Commands: `heartbeat`, `gpsfix`, `estate`, `plancontrol`, `goto`, `announce`.
 Use `--src-ent` to match a specific DUNE entity (e.g., 52 for Navigation, 63 for GPS).
 
+**`scripts/recon.py`** — Extract traffic summary from a pcap. Systems,
+message types, entity IDs, plan names, and ready-to-paste attack
+commands:
+
+```bash
+python3 recon.py CAPTURE.pcap
+python3 recon.py CAPTURE.pcap -o summary.txt
+```
+
+Run this first. It tells you everything you need for the attack
+scripts: IMC addresses, IPs, ports, entity IDs, active plans.
+
 **`scripts/replay.py`** — Read a pcap and replay IMC packets:
 
 ```bash
 python3 replay.py CAPTURE.pcap --target HOST:PORT [--mgid ID] [--speed 2.0] [--update-timestamps]
 ```
+
+
+## Workflow
+
+1. Capture traffic: `tcpdump -i vmbr1 -w capture.pcap udp port 6002`
+2. Run a mission from Neptus (move the vehicle around)
+3. Stop capture, rsync to your machine
+4. Run `recon.py capture.pcap` to get the summary
+5. Use the cheat sheet commands to run attack scenarios
+6. Open the pcap in Wireshark for deep analysis
 
 
 ## Scenarios
