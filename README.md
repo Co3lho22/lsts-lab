@@ -30,6 +30,8 @@ Also includes:
   acoustic (3s delay, 30% loss), and satellite channels
 - **Traffic capture** on the host bridge to see all inter-VM
   IMC traffic
+- **Adversarial scenarios** with attack scripts for spoofing,
+  command injection, replay, and more
 
 
 ## Architecture
@@ -109,6 +111,9 @@ lsts-lab/
 ├── cloud-init/                        ← VM bootstrap templates
 │   ├── shore.yml.tftpl
 │   └── vehicle.yml.tftpl
+├── adversarial/                       ← attack scenarios and scripts
+│   ├── 01-jamming.md ... 07-sensor-manipulation.md
+│   └── scripts/
 ├── wireshark/                         ← IMC protocol dissector
 │   ├── generate-dissector.py
 │   └── imc.lua (generated)
