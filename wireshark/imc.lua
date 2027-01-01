@@ -3085,8 +3085,10 @@ function imc.dissector(tvb, pinfo, tree)
   ha(hf.size, 4, 2)
   local tsi = ha(hf.ts, 6, 8)
   local tsv = le and tvb(6, 8):le_float() or tvb(6, 8):float()
-  local ok, ds = pcall(os.date, "!%Y-%m-%d %H:%M:%S", math.floor(tsv))
-  if ok then tsi:append_text(" (" .. ds .. ")") end
+  local ts_sec = math.floor(tsv)
+  local ts_frac = tsv - ts_sec
+  local ok, ds = pcall(os.date, "%Y-%m-%d %H:%M:%S", ts_sec)
+  if ok then tsi:append_text(string.format(" (%s.%03d)", ds, math.floor(ts_frac * 1000))) end
   ha(hf.src, 14, 2):append_text(" (" .. sname(src) .. ")")
   ht:add(hf.se, tvb(16, 1))
   ha(hf.dst, 17, 2):append_text(" (" .. sname(dst) .. ")")
