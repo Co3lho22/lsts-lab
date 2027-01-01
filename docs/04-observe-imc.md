@@ -220,21 +220,52 @@ python3 generate-dissector.py
 Downloads `IMC.xml` and `IMC_Addresses.xml` from the LSTS/imc repo and
 produces `imc.lua`.
 
-### Install on your laptop
+### Install
+
+The install script copies the dissector and pre-built display filter
+buttons in one step:
 
 ```bash
-mkdir -p ~/.local/lib/wireshark/plugins
-cp wireshark/imc.lua ~/.local/lib/wireshark/plugins/
+bash wireshark/install.sh
 ```
 
-Restart Wireshark. IMC traffic on UDP ports 6002, 30100-30104 is decoded
-automatically. A heuristic dissector also catches IMC on other ports.
+This installs `imc.lua` to `~/.local/lib/wireshark/plugins/` and
+filter buttons to `~/.config/wireshark/dfilter_buttons`. Restart
+Wireshark after running it.
 
-### Install on the shore VM
+For the shore VM, copy the script over and run it there:
 
 ```bash
-scp wireshark/imc.lua shore-vm:~/.local/lib/wireshark/plugins/
+scp -r wireshark/ shore-vm:~/
+ssh shore-vm 'bash ~/wireshark/install.sh'
 ```
+
+### Fix the Time column
+
+Wireshark defaults to showing relative time (seconds since capture
+start). To see wall-clock timestamps:
+
+**View → Time Display Format → Time of Day**
+
+The IMC dissector also shows local time with millisecond precision
+in the packet detail tree under the timestamp field.
+
+### Filter buttons
+
+After install, clickable buttons appear in the display filter toolbar:
+
+| Button | Filter | Use for |
+|---|---|---|
+| EstimatedState | `imc.mgid == 350` | Vehicle navigation |
+| PlanControl | `imc.mgid == 559` | Plan commands |
+| No Heartbeat | `imc.mgid != 150` | Hide noise |
+| Plan Traffic | `imc.mgid == 559 \|\| 558 \|\| 556` | All plan messages |
+| From Vehicle | `imc.src < 0x4000` | Vehicle traffic |
+| From CCU | `imc.src >= 0x4000` | Neptus traffic |
+| Cmd Injection | `imc.mgid == 559 && imc.src < 0x4000` | PlanControl from non-CCU |
+| GPS Spoof | `imc.mgid == 253 && imc.src != 0x00D1` | GpsFix from unexpected source |
+
+Full filter reference with tshark one-liners: `wireshark/filters.md`
 
 ### Display filters
 

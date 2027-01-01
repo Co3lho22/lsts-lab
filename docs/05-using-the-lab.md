@@ -110,12 +110,15 @@ rsync -av proxmox:/srv/lab-data/captures/ ~/lab-data/captures/
 wireshark ~/lab-data/captures/session.pcap
 ```
 
-Install the IMC dissector first (see `04-observe-imc.md` section 4.6):
+Install the IMC dissector and filter buttons first (see `04-observe-imc.md`
+section 4.6):
 
 ```bash
-mkdir -p ~/.local/lib/wireshark/plugins
-cp wireshark/imc.lua ~/.local/lib/wireshark/plugins/
+bash wireshark/install.sh
 ```
+
+Set **View → Time Display Format → Time of Day** in Wireshark to see
+wall-clock timestamps instead of relative seconds.
 
 ### On the shore VM
 
